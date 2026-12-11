@@ -43,7 +43,7 @@ p{margin:0}
 @property --menu-a{syntax:'<number>';inherits:false;initial-value:0}
 .site-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--black)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
-@media (min-width:761px){ .site-head .wrap{min-height:88px} .site-head .brand .logo{width:54px;height:54px} .site-head .brand .wordmark{font-size:1.02rem} }
+@media (min-width:761px){ .site-head .wrap{min-height:88px} .site-head .brand .logo{width:54px;height:54px} .site-head .brand .wordmark{font-size:1.14rem} }
 .brand{color:#fff;display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand .logo{width:46px;height:46px;flex:none;display:block}
 .wordmark .kern-ya{letter-spacing:.015em} /* pulls the A of YAMANE closer to the Y */
