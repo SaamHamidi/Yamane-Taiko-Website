@@ -20,17 +20,19 @@ $("#menuBtn").addEventListener("click", () => { const o = $("#nav").classList.to
 
 /* hero slideshow (home page) */
 if ($("#slides")) {
-$("#slides").innerHTML = HERO_IMAGES.map((s, i) => `<div class="slide${i ? "" : " on"}${s.src ? "" : " empty"}${s.fit === "whole" ? " whole" : ""}" aria-hidden="${i ? "true" : "false"}">${s.src ? `<canvas class="bg" width="2" height="64" aria-hidden="true"></canvas><img class="fg"${s.focus ? ` style="object-position:center ${esc(s.focus)}"` : ""} src="${esc(s.src)}" alt=""${i ? ' loading="lazy"' : ""}>` : `<span class="ph">${MARK}</span><span class="ph-label caps">Photo ${i + 1}</span>`}</div>`).join("");
+$("#slides").innerHTML = HERO_IMAGES.map((s, i) => `<div class="slide${i ? "" : " on"}${s.src ? "" : " empty"}${s.fit === "whole" ? " whole" : ""}${s.blend ? " blend" : ""}" aria-hidden="${i ? "true" : "false"}">${s.src ? `<canvas class="bg" width="${s.blend ? 24 : 2}" height="${s.blend ? 12 : 64}" aria-hidden="true"></canvas><img class="fg"${s.focus ? ` style="object-position:center ${esc(s.focus)}"` : ""} src="${esc(s.src)}" alt=""${i ? ' loading="lazy"' : ""}>` : `<span class="ph">${MARK}</span><span class="ph-label caps">Photo ${i + 1}</span>`}</div>`).join("");
 $("#dots").innerHTML = HERO_IMAGES.length > 1 ? HERO_IMAGES.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}" aria-current="${!i}"></button>`).join("") : "";
 { const first = document.querySelector(".slide img.fg"), hero = document.querySelector(".hero");
   // decide from the banner's own size (works even if the home page was hidden when the site loaded)
   const fit = () => { const w = hero.clientWidth, h = hero.clientHeight; if (w && h) hero.classList.toggle("letterbox", h * 2 < w - 2); };
   if (window.ResizeObserver) new ResizeObserver(fit).observe(hero); addEventListener("resize", fit); fit(); }
-// soft side fill from each photo's own edge colours (shown on very wide screens)
+// side fill shown on very wide screens: edge colours by default; slides marked blend:true use a tiny,
+// heavily blurred copy of the whole photo so the colours melt together with no streaks
 document.querySelectorAll(".slide img.fg").forEach(img => {
   const paint = () => { const c = img.parentNode.querySelector("canvas.bg"); if (!c || !img.naturalWidth) return;
     const x = c.getContext("2d"), w = img.naturalWidth, h = img.naturalHeight;
-    x.drawImage(img, 0, 0, 3, h, 0, 0, 1, 64); x.drawImage(img, w - 3, 0, 3, h, 1, 0, 1, 64); };
+    if (img.closest(".slide").classList.contains("blend")) x.drawImage(img, 0, 0, w, h, 0, 0, c.width, c.height);
+    else { x.drawImage(img, 0, 0, 3, h, 0, 0, 1, 64); x.drawImage(img, w - 3, 0, 3, h, 1, 0, 1, 64); } };
   img.complete ? paint() : img.addEventListener("load", paint);
 });
 let cur = 0, timer;

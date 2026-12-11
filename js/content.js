@@ -18,8 +18,9 @@ const SITE = {
 // fit: "whole" shows the entire photo (for tall photos) with a soft blur filling the sides.
 const HERO_IMAGES = [
   { src: "assets/hero-1.jpg?v=3" },
-  { src: "assets/hero-2.jpg", fit: "whole" },
+  { src: "assets/hero-4.jpg?v=2", focus: "35%", blend: true },   // blend: smooth blurred side fill on wide screens
   { src: "assets/hero-3.jpg", focus: "70%" },
+  { src: "assets/hero-2.jpg", fit: "whole" },
 ];
 const SLIDE_SECONDS = 6;
 
