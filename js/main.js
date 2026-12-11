@@ -54,8 +54,12 @@ if ($("#roster")) $("#roster").innerHTML = MEMBERS.map(m => `<figure class="memb
 
 /* media */
 const ytId = u => (String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/) || [])[1];
+const onWeb = /^https?:$/.test(location.protocol);
 const videoCard = v => { const id = ytId(v.url), th = v.thumb || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "");
-  return `<div class="video"><button class="thumb" type="button" ${id ? `data-yt="${id}"` : `data-href="${esc(v.url)}"`} aria-label="Play ${esc(v.title)}"><span class="wm">${MARK}</span>${th ? `<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="play"><svg width="46" height="46" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5L16.5 10L6 16.5Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></button><h3>${esc(v.title)}</h3><a class="yt" href="${esc(v.url)}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>`; };
+  // on the live site: YouTube's own player (title bar, red play button, "Watch on YouTube")
+  if (id && onWeb) return `<div class="video"><div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${esc(v.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h3>${esc(v.title)}</h3></div>`;
+  // opened as a local file YouTube won't embed, so show a thumbnail that opens YouTube instead
+  return `<div class="video"><button class="thumb" type="button" ${id ? `data-yt="${id}"` : `data-href="${esc(v.url)}"`} aria-label="Play ${esc(v.title)}"><span class="wm">${MARK}</span>${th ? `<img src="${esc(th)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="play"><svg width="46" height="46" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5L16.5 10L6 16.5Z" fill="#fff" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></span></button><h3>${esc(v.title)}</h3></div>`; };
 // click a thumbnail to play the video right on the page
 document.addEventListener("click", e => {
   const b = e.target.closest(".thumb"); if (!b || b.classList.contains("playing")) return;
@@ -113,6 +117,5 @@ const ICONS = {
   Instagram: '<svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
   YouTube: '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.1V8.9L15.5 12z"/></svg>',
 };
-if ($("#followLinks")) $("#followLinks").innerHTML = SITE.socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span>${esc(s.label)}</span><span aria-hidden="true">↗</span></a>`).join("");
 $("#footSocial").innerHTML = SITE.socials.filter(s => ICONS[s.label]).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Yamane Taiko on ${esc(s.label)}">${ICONS[s.label]}</a>`).join("");
 $("#yr").textContent = new Date().getFullYear();
