@@ -34,7 +34,8 @@ p{margin:0}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
 .caps{font-family:var(--font-mark);font-weight:600;font-size:var(--step--1);letter-spacing:.16em;text-transform:uppercase}
-.nav.caps{letter-spacing:.1em}   /* header menu labels: a little tighter than other caps text */
+.nav.caps{letter-spacing:.1em}
+@media (min-width:761px){ .nav.caps{font-size:.855rem} }   /* desktop menu labels ~5% bigger; phone menu unchanged */   /* header menu labels: a little tighter than other caps text */
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
 
 /* ---------- header ---------- */
@@ -43,9 +44,9 @@ p{margin:0}
 @property --menu-a{syntax:'<number>';inherits:false;initial-value:0}
 .site-head::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--black)}
 .site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:74px}
-@media (min-width:761px){ .site-head .wrap{min-height:88px} .site-head .brand .logo{width:54px;height:54px} .site-head .brand .wordmark{font-size:1.14rem} }
+@media (min-width:761px){ .site-head .wrap{min-height:88px} .site-head .brand .logo{width:52.5px;height:52.5px} .site-head .brand .wordmark{font-size:1.14rem} }
 .brand{color:#fff;display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand .logo{width:46px;height:46px;flex:none;display:block}
+.brand .logo{width:45px;height:45px;flex:none;display:block}
 .wordmark .kern-ya{letter-spacing:.015em} /* pulls the A of YAMANE closer to the Y */
 .wordmark .kern-am{letter-spacing:.07em} /* A → M in YAMANE */
 .wordmark .kern-ma{letter-spacing:.07em} /* M → A in YAMANE */
